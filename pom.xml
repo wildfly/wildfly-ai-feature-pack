@@ -69,7 +69,7 @@
         <version.dev.langchain4j.cdi>1.5.1</version.dev.langchain4j.cdi>
         <version.dev.langchain4j.community>1.22.0-beta32</version.dev.langchain4j.community>
         <version.dev.langchain4j.core>1.23.0</version.dev.langchain4j.core>
-        <version.dev.langchain4j.embeddings>1.23.0-beta33</version.dev.langchain4j.embeddings>
+        <version.dev.langchain4j.embeddings>1.24.1-beta34</version.dev.langchain4j.embeddings>
         <version.io.smallrye.reactive.mutiny-zero>1.1.1</version.io.smallrye.reactive.mutiny-zero>
         <version.io.weaviate.client>5.3.0</version.io.weaviate.client>
         <version.net.java.dev.jna>5.13.0</version.net.java.dev.jna>
