@@ -17,6 +17,10 @@ import java.util.Collection;
 import java.util.List;
 
 import org.jboss.as.controller.AttributeDefinition;
+import org.jboss.as.controller.AttributeMarshaller;
+import org.jboss.as.controller.AttributeParser;
+import org.jboss.as.controller.ObjectTypeAttributeDefinition;
+import org.jboss.as.controller.OperationFailedException;
 import org.jboss.as.controller.ResourceDefinition;
 import org.jboss.as.controller.SimpleAttributeDefinition;
 import org.jboss.as.controller.SimpleAttributeDefinitionBuilder;
@@ -29,6 +33,7 @@ import org.jboss.as.controller.descriptions.ParentResourceDescriptionResolver;
 import org.jboss.as.controller.descriptions.SubsystemResourceDescriptionResolver;
 import org.jboss.as.controller.operations.validation.Bound;
 import org.jboss.as.controller.operations.validation.BoundedParameterValidator;
+import org.jboss.as.controller.operations.validation.ObjectTypeValidator;
 import org.jboss.as.controller.registry.ManagementResourceRegistration;
 import org.jboss.as.server.deployment.Phase;
 import org.jboss.as.version.Stability;
@@ -52,7 +57,6 @@ import org.wildfly.subsystem.resource.operation.ResourceOperationRuntimeHandler;
 class MCPSubsystemRegistrar implements SubsystemResourceDefinitionRegistrar {
 
     static final String NAME = "mcp";
-    static final String UNDEFINED_SENTINEL = new ModelNode().asString();
     public static final RuntimeCapability<Void> MCP_CAPABILITY = RuntimeCapability.Builder.of(MCP_CAPABILITY_NAME).setAllowMultipleRegistrations(false).build();
     static final SubsystemResourceRegistration REGISTRATION = SubsystemResourceRegistration.of(NAME, Stability.EXPERIMENTAL);
     static final ParentResourceDescriptionResolver RESOLVER = new SubsystemResourceDescriptionResolver(NAME, MCPSubsystemRegistrar.class);
@@ -95,12 +99,46 @@ class MCPSubsystemRegistrar implements SubsystemResourceDefinitionRegistrar {
             .setRestartAllServices()
             .setStability(Stability.EXPERIMENTAL)
             .build();
-    public static final SimpleAttributeDefinition REQUEST_STATE_SECRET = SimpleAttributeDefinitionBuilder.create("request-state-secret", ModelType.STRING, true)
-            .addAccessConstraint(SensitiveTargetAccessConstraintDefinition.CREDENTIAL)
+    /**
+     * Credential (from a Credential Store) holding a {@link org.wildfly.security.credential.SecretKeyCredential}
+     * used to sign and verify requestState tokens for multi-round tool results (MRTR).
+     */
+    static final String CREDENTIAL_STORE_CAPABILITY = "org.wildfly.security.credential-store";
+    public static final SimpleAttributeDefinition REQUEST_STATE_SECRET_STORE = SimpleAttributeDefinitionBuilder.create("store", ModelType.STRING, false)
+            .setCapabilityReference(CREDENTIAL_STORE_CAPABILITY, Capabilities.MCP_SERVER_PROVIDER_CAPABILITY)
+            .setStability(Stability.EXPERIMENTAL)
+            .build();
+    public static final SimpleAttributeDefinition REQUEST_STATE_SECRET_ALIAS = SimpleAttributeDefinitionBuilder.create("alias", ModelType.STRING, false)
             .setAllowExpression(true)
+            .setStability(Stability.EXPERIMENTAL)
+            .build();
+    public static final ObjectTypeAttributeDefinition REQUEST_STATE_SECRET = new ObjectTypeAttributeDefinition.Builder("request-state-secret",
+            REQUEST_STATE_SECRET_STORE, REQUEST_STATE_SECRET_ALIAS)
+            .setRequired(false)
+            .setValidator(new ObjectTypeValidator(true, REQUEST_STATE_SECRET_STORE, REQUEST_STATE_SECRET_ALIAS) {
+                @Override
+                public void validateParameter(String name, ModelNode value) throws OperationFailedException {
+                    super.validateParameter(name, value);
+                    if (value.isDefined()) {
+                        for (String key : value.keys()) {
+                            if (!key.equals("store") && !key.equals("alias")) {
+                                throw new OperationFailedException("Unknown " + name + " field: " + key);
+                            }
+                        }
+                    }
+                }
+            })
+            .setAttributeMarshaller(AttributeMarshaller.ATTRIBUTE_OBJECT)
+            .setAttributeParser(AttributeParser.OBJECT_PARSER)
+            .addAccessConstraint(SensitiveTargetAccessConstraintDefinition.CREDENTIAL)
             .setRestartAllServices()
             .setStability(Stability.EXPERIMENTAL)
-            .setValidator(RequestStateSecretValidator.INSTANCE)
+            .build();
+    public static final SimpleAttributeDefinition ALLOW_UNSIGNED_REQUEST_STATE = SimpleAttributeDefinitionBuilder.create("allow-unsigned-request-state", ModelType.BOOLEAN, true)
+            .setAllowExpression(true)
+            .setDefaultValue(ModelNode.FALSE)
+            .setRestartAllServices()
+            .setStability(Stability.EXPERIMENTAL)
             .build();
     public static final StringListAttributeDefinition ALLOWED_ORIGINS = new StringListAttributeDefinition.Builder("allowed-origins")
             .setAllowExpression(true)
@@ -129,7 +167,9 @@ class MCPSubsystemRegistrar implements SubsystemResourceDefinitionRegistrar {
             .setRestartAllServices()
             .setStability(Stability.EXPERIMENTAL)
             .build();
-    public static final Collection<AttributeDefinition> ATTRIBUTES = List.of(MESSAGES_PATH, SSE_PATH, STREAMABLE_PATH, PAGE_SIZE, TIMEOUT, REQUEST_TIMEOUT, REQUEST_STATE_SECRET, ALLOWED_ORIGINS, CACHE_TTL, CACHE_SCOPE);
+    public static final Collection<AttributeDefinition> ATTRIBUTES = List.of(MESSAGES_PATH, SSE_PATH, STREAMABLE_PATH,
+            PAGE_SIZE, TIMEOUT, REQUEST_TIMEOUT, REQUEST_STATE_SECRET, ALLOW_UNSIGNED_REQUEST_STATE, ALLOWED_ORIGINS,
+            CACHE_TTL, CACHE_SCOPE);
 
     @Override
     public ManagementResourceRegistration register(SubsystemRegistration parent, ManagementResourceRegistrationContext context) {
