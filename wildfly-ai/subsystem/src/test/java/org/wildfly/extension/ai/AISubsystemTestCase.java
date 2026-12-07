@@ -20,7 +20,8 @@ public class AISubsystemTestCase extends AbstractSubsystemSchemaTest<AISubsystem
 
     @Parameters
     public static Iterable<AISubsystemSchema> parameters() {
-        return EnumSet.allOf(AISubsystemSchema.class);
+        // Schema 1.0 is no longer parsed, see AISubsystemRejectedConfigurationTestCase
+        return EnumSet.complementOf(EnumSet.of(AISubsystemSchema.VERSION_1_0));
     }
 
     public AISubsystemTestCase(AISubsystemSchema schema) {
