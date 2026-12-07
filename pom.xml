@@ -52,7 +52,7 @@
         <version.org.wildfly.galleon-plugins>8.1.0.Final</version.org.wildfly.galleon-plugins>
         <version.wildfly.maven.plugin>6.0.0.Final</version.wildfly.maven.plugin>
 
-        <version.ai.djl>0.40.0</version.ai.djl>
+        <version.ai.djl>0.41.0</version.ai.djl>
         <version.com.dylibso.chicory>1.7.5</version.com.dylibso.chicory>
         <version.com.fasterxml.classmate>1.7.0</version.com.fasterxml.classmate>
         <version.com.fasterxml.jackson.annotations>2.21</version.com.fasterxml.jackson.annotations>
