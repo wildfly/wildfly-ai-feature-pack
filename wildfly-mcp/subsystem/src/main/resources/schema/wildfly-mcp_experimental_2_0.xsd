@@ -18,12 +18,35 @@
         </xs:annotation>
     </xs:element>
 
+    <xs:complexType name="requestStateSecretType">
+        <xs:attribute name="store" type="xs:string" use="required"/>
+        <xs:attribute name="alias" type="xs:string" use="required"/>
+    </xs:complexType>
+
     <xs:complexType name="subsystemType">
         <xs:annotation>
             <xs:documentation>
                 The MCP subsystem root type.
             </xs:documentation>
         </xs:annotation>
+        <xs:sequence>
+            <xs:element name="request-state-secret" type="requestStateSecretType" minOccurs="0" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>
+                        Credential (holding a secret key) used to sign and verify requestState tokens for multi-round
+                        tool results. When set, the server signs opaque state that clients echo back across
+                        stateless requests.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="allow-unsigned-request-state" type="xs:boolean" use="optional">
+            <xs:annotation>
+                <xs:documentation>
+                    Accept unsigned requestState.
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
         <xs:attribute name="sse-path" type="xs:string" use="required">
             <xs:annotation>
                 <xs:documentation>
@@ -63,13 +86,6 @@
             <xs:annotation>
                 <xs:documentation>
                     Maximum time in seconds to wait for a single request (e.g. tool call) to complete before returning a timeout error. Defaults to 300 (5 minutes).
-                </xs:documentation>
-            </xs:annotation>
-        </xs:attribute>
-        <xs:attribute name="request-state-secret" type="xs:string">
-            <xs:annotation>
-                <xs:documentation>
-                    Base64-encoded secret used to sign and verify request state tokens. When set, the server encrypts opaque state that clients echo back across stateless requests.
                 </xs:documentation>
             </xs:annotation>
         </xs:attribute>
