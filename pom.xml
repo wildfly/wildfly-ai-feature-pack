@@ -56,7 +56,7 @@
         <version.com.dylibso.chicory>1.7.5</version.com.dylibso.chicory>
         <version.com.fasterxml.classmate>1.7.0</version.com.fasterxml.classmate>
         <version.com.fasterxml.jackson.annotations>2.21</version.com.fasterxml.jackson.annotations>
-        <version.com.fasterxml.jackson.core>2.21.8</version.com.fasterxml.jackson.core>
+        <version.com.fasterxml.jackson.core>2.23.0</version.com.fasterxml.jackson.core>
         <version.com.github.victools.jsonschema-generator>4.38.0</version.com.github.victools.jsonschema-generator>
         <version.com.google.apis>v1-rev20240821-2.0.0</version.com.google.apis>
         <version.com.knuddels.jtokkit>1.1.0</version.com.knuddels.jtokkit>
