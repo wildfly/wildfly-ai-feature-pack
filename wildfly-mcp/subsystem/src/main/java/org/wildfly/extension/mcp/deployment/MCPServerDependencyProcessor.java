@@ -49,6 +49,7 @@ import org.wildfly.extension.mcp.injection.WildFlyMCPRegistry;
 import org.wildfly.extension.mcp.injection.tool.ArgumentMetadata;
 import org.wildfly.extension.mcp.injection.tool.MCPFeatureMetadata;
 import org.wildfly.extension.mcp.injection.tool.MethodMetadata;
+import org.mcpjava.server.tools.McpParamHeader;
 import org.mcpjava.server.Role;
 import org.wildfly.extension.mcp.injection.tool.ToolAnnotations;
 import org.wildfly.mcp.api.tool.InputSchema;
@@ -68,7 +69,6 @@ import org.mcpjava.server.completion.CompletePrompt;
 import org.mcpjava.server.completion.CompleteResourceTemplate;
 import org.mcpjava.server.completion.CompleteArg;
 import org.mcpjava.server.completion.CompletionContext;
-import org.wildfly.mcp.api.McpParamHeader;
 
 public class MCPServerDependencyProcessor implements DeploymentUnitProcessor {
 

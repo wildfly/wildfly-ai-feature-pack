@@ -13,6 +13,7 @@ import jakarta.json.JsonObjectBuilder;
 
 import java.util.List;
 
+import org.mcpjava.server.tools.McpParamHeader;
 import org.mcpjava.server.content.AudioContent;
 import org.mcpjava.server.content.EmbeddedResource;
 import org.mcpjava.server.content.ImageContent;
@@ -28,7 +29,6 @@ import org.wildfly.mcp.api.elicitation.ElicitationSender;
 import org.wildfly.mcp.api.tool.InputRequiredResult;
 import org.wildfly.mcp.api.tool.InputResponses;
 import org.wildfly.mcp.api.tool.InputSchema;
-import org.wildfly.mcp.api.McpParamHeader;
 
 public class ConformanceTool {
 

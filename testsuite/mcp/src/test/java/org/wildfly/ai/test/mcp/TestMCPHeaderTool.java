@@ -4,9 +4,9 @@
  */
 package org.wildfly.ai.test.mcp;
 
+import org.mcpjava.server.tools.McpParamHeader;
 import org.mcpjava.server.tools.Tool;
 import org.mcpjava.server.tools.ToolArg;
-import org.wildfly.mcp.api.McpParamHeader;
 
 public class TestMCPHeaderTool {
 

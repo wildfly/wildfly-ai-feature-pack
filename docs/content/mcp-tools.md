@@ -51,7 +51,7 @@ Object elicitingTool(ClientCapabilities capabilities, InputResponses input) {
 
 ## McpParamHeader
 
-`org.wildfly.mcp.api.McpParamHeader` designates a `@Tool` method parameter whose value clients must mirror into an HTTP request header. It is a **supplemental annotation to `@ToolArg`** -- `@ToolArg` describes the property (name, description, required status) while `@McpParamHeader` adds the `x-mcp-header` keyword to that same property in the tool's JSON Schema.
+`org.mcpjava.server.tools.McpParamHeader` designates a `@Tool` method parameter whose value clients must mirror into an HTTP request header. It is a **supplemental annotation to `@ToolArg`** -- `@ToolArg` describes the property (name, description, required status) while `@McpParamHeader` adds the `x-mcp-header` keyword to that same property in the tool's JSON Schema.
 
 When a client calls the tool over Streamable HTTP transport, it sends the argument value in the `Mcp-Param-<name>` header alongside the request body, enabling intermediaries (gateways, load balancers) to route or inspect calls without parsing the body.
 
@@ -73,7 +73,7 @@ The `required` status and `description` are specified on the companion `@ToolArg
 ### Usage
 
 ```java
-import org.wildfly.mcp.api.McpParamHeader;
+import org.mcpjava.server.tools.McpParamHeader;
 
 @Tool(name = "greet", description = "Greets in the requested language")
 String greet(@ToolArg(required = false, description = "Language for greeting")
