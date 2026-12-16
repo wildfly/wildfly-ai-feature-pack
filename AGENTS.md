@@ -194,7 +194,7 @@ For a new provider, resource, or configurable capability:
 
 GitHub Actions (`.github/workflows/ci.yml`):
 - Triggers on push and pull request to all branches.
-- Matrix: macOS, Ubuntu, Windows x JDK 17, 21, 25.
+- Matrix: Ubuntu, Windows x JDK 17, 21, 25, 26 (macOS is not built).
 - Command: `./mvnw --batch-mode --no-transfer-progress clean install`
 
 ## Key dependencies
