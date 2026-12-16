@@ -904,7 +904,8 @@
                     <tagNameFormat>@{project.version}</tagNameFormat>
                     <localCheckout>true</localCheckout>
                     <pushChanges>false</pushChanges>
-                    <preparationGoals>clean install</preparationGoals>
+                    <preparationGoals>clean install -P!release-versioning</preparationGoals>
+                    <goals>deploy -P!release-versioning</goals>
                     <releaseProfiles>central-release</releaseProfiles>
                 </configuration>
             </plugin>
@@ -997,4 +998,13 @@
         <module>ai-feature-pack</module>
         <module>testsuite</module>
     </modules>
+    <profiles>
+        <!-- Include documentation when updating versions; see also testsuite/pom.xml. -->
+        <profile>
+            <id>release-versioning</id>
+            <modules>
+                <module>docs</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>

@@ -105,6 +105,14 @@
     </modules>
 
     <profiles>
+        <profile>
+            <id>release-versioning</id>
+            <modules>
+                <module>integration</module>
+                <module>mcp</module>
+                <module>mcp-conformance</module>
+            </modules>
+        </profile>
         <!-- Profile to run integration tests -->
         <!-- They are disabled by default, as they require more CPUs that
              what can be provided by GitHub Actions.
