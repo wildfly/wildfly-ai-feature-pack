@@ -9,7 +9,7 @@
     <parent>
         <groupId>org.wildfly.generative-ai</groupId>
         <artifactId>wildfly-ai-testsuite</artifactId>
-        <version>0.21.0</version>
+        <version>0.21.1-SNAPSHOT</version>
     </parent>
 
     <artifactId>wildfly-ai-testsuite-mcp-conformance</artifactId>

@@ -11,10 +11,10 @@
     <parent>
         <groupId>org.wildfly.generative-ai</groupId>
         <artifactId>wildfly-ai-feature-pack-parent</artifactId>
-        <version>0.21.0</version>
+        <version>0.21.1-SNAPSHOT</version>
     </parent>
     <artifactId>wildfly-mcp</artifactId>
-    <version>0.21.0</version>
+    <version>0.21.1-SNAPSHOT</version>
     <name>WildFly MCP Server Extension</name>
     <packaging>pom</packaging>
 

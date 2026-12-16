@@ -4,7 +4,7 @@
     <parent>
         <groupId>org.wildfly.generative-ai</groupId>
         <artifactId>wildfly-wasm</artifactId>
-        <version>0.21.0</version>
+        <version>0.21.1-SNAPSHOT</version>
     </parent>
     <name>WildFly WASM Server API</name>
     <artifactId>wildfly-wasm-api</artifactId>
