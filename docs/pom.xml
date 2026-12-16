@@ -4,7 +4,7 @@
 
     <groupId>org.wildfly.generative-ai</groupId>
     <artifactId>wildfly-ai-feature-pack-docs</artifactId>
-    <version>0.20.2-SNAPSHOT</version>
+    <version>0.21.0</version>
     <packaging>jar</packaging>
     <name>WildFly AI Feature Pack Documentation</name>
 
