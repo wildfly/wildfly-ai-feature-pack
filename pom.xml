@@ -89,6 +89,8 @@
 
         <central.autoPublish>false</central.autoPublish>
         <central.deploymentName>${session.topLevelProject.artifactId}-${session.topLevelProject.version}</central.deploymentName>
+        <!-- 0.12.0 is required with Maven 3.10: older versions put local repository files in the bundle and Central rejects it. -->
+        <version.central-publishing.plugin>0.12.0</version.central-publishing.plugin>
     </properties>
 
     <dependencyManagement>
