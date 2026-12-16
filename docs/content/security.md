@@ -22,9 +22,9 @@ layout: page
 When using multi-round tool results (MRTR), configure the MCP subsystem's `request-state-secret` credential-reference with a secret-key credential store entry. Without it, any `requestState` token sent by a client is **rejected** with an `INVALID_PARAMS` JSON-RPC error.
 
 ```
-/subsystem=elytron/credential-store=mcp-cs:add(relative-to=jboss.server.data.dir, path=mcp-cs.store, create=true, credential-reference={clear-text=changeit})
+/subsystem=elytron/credential-store=mcp-cs:add(relative-to=jboss.server.data.dir, path=mcp-cs.store, create=true, credential-reference=\{clear-text=changeit})
 /subsystem=elytron/credential-store=mcp-cs:generate-secret-key(alias=request-state-secret)
-/subsystem=mcp:write-attribute(name=request-state-secret, value={store=mcp-cs, alias=request-state-secret})
+/subsystem=mcp:write-attribute(name=request-state-secret, value=\{store=mcp-cs, alias=request-state-secret})
 reload
 ```
 
